@@ -213,7 +213,11 @@ for (const [fr, en] of Object.entries(translations)) reverse.set(en, fr);
 
 function localeFromStorage(): Locale {
   if (typeof window === "undefined") return "fr";
-  return window.localStorage.getItem("naya-locale") === "en" ? "en" : "fr";
+  try {
+    return window.localStorage.getItem("naya-locale") === "en" ? "en" : "fr";
+  } catch {
+    return "fr";
+  }
 }
 
 export default function LanguageRuntime() {
@@ -273,7 +277,11 @@ export default function LanguageRuntime() {
 
     const applyLocale = (next: Locale) => {
       localeRef.current = next;
-      window.localStorage.setItem("naya-locale", next);
+      try {
+        window.localStorage.setItem("naya-locale", next);
+      } catch {
+        // Language switching still works when browser storage is unavailable.
+      }
       translateTree();
     };
 
@@ -282,45 +290,53 @@ export default function LanguageRuntime() {
 
     translateTree();
 
-    const button = document.createElement("button");
-    button.type = "button";
-    button.setAttribute("aria-label", "Changer de langue");
-    button.style.cssText = [
-      "position:fixed",
-      "top:14px",
-      "right:14px",
-      "z-index:99999",
-      "display:flex",
-      "align-items:center",
-      "gap:4px",
-      "padding:4px",
-      "border:1px solid rgba(44,26,22,.12)",
-      "border-radius:999px",
-      "background:rgba(255,255,255,.92)",
-      "box-shadow:0 8px 24px rgba(44,26,22,.12)",
-      "backdrop-filter:blur(12px)",
-      "cursor:pointer",
-      "font:600 11px/1 system-ui,sans-serif",
-      "color:#2C1A16",
-    ].join(";");
+    const switcher = document.createElement("div");
+    switcher.className = "naya-language-switcher";
+    switcher.setAttribute("role", "group");
+    switcher.setAttribute("aria-label", "Choisir la langue / Choose language");
+    switcher.innerHTML = `
+      <button type="button" class="naya-language-option" data-locale="fr" aria-label="Français" title="Français">
+        <svg viewBox="0 0 30 20" aria-hidden="true" focusable="false">
+          <rect width="10" height="20" fill="#002654"/>
+          <rect x="10" width="10" height="20" fill="#fff"/>
+          <rect x="20" width="10" height="20" fill="#ED2939"/>
+        </svg>
+        <span class="naya-sr-only">Français</span>
+      </button>
+      <button type="button" class="naya-language-option" data-locale="en" aria-label="English" title="English">
+        <svg viewBox="0 0 60 30" aria-hidden="true" focusable="false">
+          <rect width="60" height="30" fill="#012169"/>
+          <path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/>
+          <path d="M0 0L60 30M60 0L0 30" stroke="#C8102E" stroke-width="2.5"/>
+          <path d="M30 0V30M0 15H60" stroke="#fff" stroke-width="10"/>
+          <path d="M30 0V30M0 15H60" stroke="#C8102E" stroke-width="6"/>
+        </svg>
+        <span class="naya-sr-only">English</span>
+      </button>`;
 
-    const renderButton = () => {
-      button.innerHTML = `
-        <span role="img" aria-label="Français" style="display:grid;place-items:center;width:32px;height:28px;padding:4px;border-radius:999px;background:${localeRef.current === "fr" ? "#D96C5B" : "transparent"};font:20px/1 system-ui,sans-serif">🇫🇷</span>
-        <span role="img" aria-label="English" style="display:grid;place-items:center;width:32px;height:28px;padding:4px;border-radius:999px;background:${localeRef.current === "en" ? "#D96C5B" : "transparent"};font:20px/1 system-ui,sans-serif">🇬🇧</span>`;
-      button.setAttribute("aria-label", localeRef.current === "fr" ? "Passer en anglais" : "Switch to French");
-      button.setAttribute("title", localeRef.current === "fr" ? "Passer en anglais" : "Switch to French");
+    const renderSwitcher = () => {
+      switcher.querySelectorAll<HTMLButtonElement>("[data-locale]").forEach((option) => {
+        const active = option.dataset.locale === localeRef.current;
+        option.classList.toggle("is-active", active);
+        option.setAttribute("aria-pressed", String(active));
+      });
     };
-    renderButton();
-    button.addEventListener("click", () => {
-      applyLocale(localeRef.current === "fr" ? "en" : "fr");
-      renderButton();
+
+    renderSwitcher();
+    switcher.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const option = target.closest<HTMLButtonElement>("[data-locale]");
+      const next = option?.dataset.locale;
+      if (next !== "fr" && next !== "en") return;
+      applyLocale(next);
+      renderSwitcher();
     });
-    document.body.appendChild(button);
+    document.body.appendChild(switcher);
 
     return () => {
       observer.disconnect();
-      button.remove();
+      switcher.remove();
     };
   }, []);
 
