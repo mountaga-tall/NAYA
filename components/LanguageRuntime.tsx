@@ -306,8 +306,10 @@ export default function LanguageRuntime() {
 
     const renderButton = () => {
       button.innerHTML = `
-        <span style="padding:6px 8px;border-radius:999px;background:${localeRef.current === "fr" ? "#D96C5B" : "transparent"};color:${localeRef.current === "fr" ? "#fff" : "#6B2D5C"}">FR</span>
-        <span style="padding:6px 8px;border-radius:999px;background:${localeRef.current === "en" ? "#D96C5B" : "transparent"};color:${localeRef.current === "en" ? "#fff" : "#6B2D5C"}">EN</span>`;
+        <span role="img" aria-label="Français" style="display:grid;place-items:center;width:32px;height:28px;padding:4px;border-radius:999px;background:${localeRef.current === "fr" ? "#D96C5B" : "transparent"};font:20px/1 system-ui,sans-serif">🇫🇷</span>
+        <span role="img" aria-label="English" style="display:grid;place-items:center;width:32px;height:28px;padding:4px;border-radius:999px;background:${localeRef.current === "en" ? "#D96C5B" : "transparent"};font:20px/1 system-ui,sans-serif">🇬🇧</span>`;
+      button.setAttribute("aria-label", localeRef.current === "fr" ? "Passer en anglais" : "Switch to French");
+      button.setAttribute("title", localeRef.current === "fr" ? "Passer en anglais" : "Switch to French");
     };
     renderButton();
     button.addEventListener("click", () => {
