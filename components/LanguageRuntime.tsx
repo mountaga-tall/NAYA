@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-type Locale = "fr" | "en";
+type Locale = "fr" | "en" | "es";
 
 const translations: Record<string, string> = {
   "Naya — Ton cycle, ton rythme": "Naya — Your cycle, your rhythm",
@@ -208,13 +208,213 @@ const translations: Record<string, string> = {
   "Ces observations sont basées sur les données renseignées dans Naya. Elles ne constituent pas un diagnostic médical.": "These observations are based on the data entered in Naya. They are not a medical diagnosis.",
 };
 
+const spanishTranslations: Record<string, string> = {
+  "Naya — Ton cycle, ton rythme": "Naya — Tu ciclo, tu ritmo",
+  "Ton cycle, ton rythme.": "Tu ciclo, tu ritmo.",
+  "Une application simple pour suivre ton cycle, comprendre ton rythme et garder tes données privées.": "Una aplicación sencilla para seguir tu ciclo, comprender tu ritmo y mantener tus datos privados.",
+  "Commencer gratuitement": "Comenzar gratis",
+  "Confidentialité": "Privacidad",
+  "Simple": "Sencillo",
+  "Pensé pour toi": "Pensado para ti",
+  "Naya fournit des estimations et ne remplace pas un avis médical ou une méthode contraceptive.": "Naya ofrece estimaciones y no sustituye el asesoramiento médico ni un método anticonceptivo.",
+  "Créer ton espace": "Crear tu espacio",
+  "Ton mot de passe est stocké uniquement sous forme de hash sécurisé côté serveur.": "Tu contraseña se almacena únicamente como un hash seguro en el servidor.",
+  "Prénom": "Nombre",
+  "Ton prénom": "Tu nombre",
+  "Mot de passe": "Contraseña",
+  "8 caractères minimum": "Mínimo 8 caracteres",
+  "Date de début des dernières règles": "Fecha de inicio de tu última menstruación",
+  "Suivant": "Siguiente",
+  "Tu as déjà un compte ?": "¿Ya tienes una cuenta?",
+  "Se connecter": "Iniciar sesión",
+  "Ton rythme habituel": "Tu ciclo habitual",
+  "Combien de jours dure ton cycle en général ?": "¿Cuántos días dura normalmente tu ciclo?",
+  "jours": "días",
+  "Retour": "Volver",
+  "Que souhaites-tu faire ?": "¿Qué deseas hacer?",
+  "Tu pourras modifier ton choix plus tard.": "Podrás cambiar tu elección más adelante.",
+  "🌸 Suivre mon cycle": "🌸 Seguir mi ciclo",
+  "Comprendre mon rythme et mes symptômes.": "Comprender mi ritmo y mis síntomas.",
+  "🛡️ Éviter une grossesse": "🛡️ Evitar un embarazo",
+  "Les estimations de Naya ne remplacent pas une contraception.": "Las estimaciones de Naya no sustituyen a los métodos anticonceptivos.",
+  "👶 Essayer de concevoir": "👶 Intentar concebir",
+  "Suivre mon cycle dans un projet de conception.": "Seguir mi ciclo mientras intento concebir.",
+  "Créer mon espace": "Crear mi espacio",
+  "Création...": "Creando...",
+  "Naya fournit des estimations et ne remplace pas un avis médical.": "Naya ofrece estimaciones y no sustituye el asesoramiento médico.",
+  "Retrouve ton espace Naya et tes données privées.": "Vuelve a tu espacio Naya y a tus datos privados.",
+  "Email": "Correo electrónico",
+  "Connexion...": "Iniciando sesión...",
+  "Pas encore de compte?": "¿Todavía no tienes una cuenta?",
+  "Accueil": "Inicio",
+  "Calendrier": "Calendario",
+  "Journal": "Diario",
+  "Insights": "Estadísticas",
+  "Mes tendances": "Mis tendencias",
+  "Mon suivi du jour": "Mi seguimiento de hoy",
+  "Enregistré": "Guardado",
+  "À compléter": "Por completar",
+  "Compléter mon journal": "Completar mi diario",
+  "Ajouter mon suivi du jour": "Añadir mi seguimiento de hoy",
+  "Mon calendrier": "Mi calendario",
+  "Voir mes repères et estimations": "Ver mis referencias y estimaciones",
+  "Comparer les cycles et symptômes": "Comparar ciclos y síntomas",
+  "Gérer mes objectifs →": "Gestionar mis objetivos →",
+  "Ton objectif principal": "Tu objetivo principal",
+  "Objectif principal": "Objetivo principal",
+  "Objectif secondaire": "Objetivo secundario",
+  "Définir comme principal": "Establecer como principal",
+  "Rappels discrets": "Recordatorios discretos",
+  "Un rappel quotidien pour penser à compléter ton journal.": "Un recordatorio diario para completar tu diario.",
+  "Heure du rappel (heure locale de ton appareil)": "Hora del recordatorio (hora local de tu dispositivo)",
+  "Assistant d’orientation": "Asistente de orientación",
+  "Ouvrir l’assistant d’orientation →": "Abrir el asistente de orientación →",
+  "REPÈRES SANTÉ": "ORIENTACIÓN DE SALUD",
+  "Comment t'aider ?": "¿Cómo podemos ayudarte?",
+  "Choisis un sujet pour lire des informations générales et les prochaines étapes possibles.": "Elige un tema para consultar información general y conocer los posibles pasos siguientes.",
+  "Mes règles sont en retard": "Tengo un retraso menstrual",
+  "J'ai des douleurs importantes": "Tengo dolores intensos",
+  "Je veux éviter une grossesse": "Quiero evitar un embarazo",
+  "Je veux comprendre l'ovulation": "Quiero comprender la ovulación",
+  "Je prépare une grossesse": "Me estoy preparando para un embarazo",
+  "Sources fiables": "Fuentes fiables",
+  "Tu peux compléter les éléments que tu souhaites. Rien n'est obligatoire.": "Puedes completar los campos que quieras. Ninguno es obligatorio.",
+  "Symptômes et ressentis": "Síntomas y sensaciones",
+  "Énergie": "Energía",
+  "Sommeil": "Sueño",
+  "Pertes vaginales (facultatif)": "Flujo vaginal (opcional)",
+  "Notes personnelles": "Notas personales",
+  "Enregistrer mon suivi": "Guardar mi seguimiento",
+  "Non notée": "No registrado",
+  "Non noté": "No registrado",
+  "Mon objectif principal": "Mi objetivo principal",
+  "Autorise les notifications dans ton navigateur pour activer ce rappel.": "Permite las notificaciones en tu navegador para activar este recordatorio.",
+  "Les notifications ne sont pas prises en charge par ce navigateur.": "Este navegador no admite notificaciones.",
+  "Début de règles noté": "Inicio de menstruación registrado",
+  "Durée estimée": "Duración estimada",
+  "Conseils": "Consejos",
+  "Mes objectifs": "Mis objetivos",
+  "Mes objectifs Naya": "Mis objetivos de Naya",
+  "Tu peux en sélectionner plusieurs et les modifier à tout moment. Garde au moins un objectif actif.": "Puedes seleccionar varios y modificarlos cuando quieras. Mantén al menos un objetivo activo.",
+  "Enregistrement de tes objectifs...": "Guardando tus objetivos...",
+  "Garde au moins un objectif sélectionné.": "Mantén al menos un objetivo seleccionado.",
+  "Tu peux choisir un ou plusieurs objectifs, et les modifier plus tard dans ton profil.": "Puedes elegir uno o varios objetivos y modificarlos más adelante en tu perfil.",
+  "Objectifs enregistrés dans ton profil :": "Objetivos guardados en tu perfil:",
+  "Choisis un parcours pour afficher ses conseils. Tu peux modifier tes objectifs depuis ton profil.": "Elige una guía para ver sus consejos. Puedes cambiar tus objetivos desde tu perfil.",
+  "Conseils & actus": "Consejos y novedades",
+  "Conseils & actualités": "Consejos y noticias de salud",
+  "Découvrir mes conseils →": "Descubrir mis consejos →",
+  "TON ESPACE BIEN-ÊTRE": "TU ESPACIO DE BIENESTAR",
+  "Explorer les trois objectifs": "Explorar los tres objetivos",
+  "Personnalisation...": "Personalizando...",
+  "Mon cycle": "Mi ciclo",
+  "Prévention": "Prevención",
+  "Conception": "Concepción",
+  "Ton objectif préféré": "Tu objetivo elegido",
+  "Ton guide personnalisé": "Tu guía personalizada",
+  "Des informations fiables et des conseils adaptés à ton projet de santé reproductive.": "Información fiable y consejos adaptados a tus objetivos de salud reproductiva.",
+  "L’onglet ouvert par défaut correspond à l’objectif enregistré dans ton profil. Tu peux consulter les deux autres à tout moment.": "La pestaña que se abre por defecto corresponde al objetivo guardado en tu perfil. Puedes consultar las otras dos cuando quieras.",
+  "📰 Actualités santé": "📰 Noticias de salud",
+  "Sélection vérifiée": "Selección verificada",
+  "Lire la source": "Leer la fuente",
+  "💡 Conseils pratiques": "💡 Consejos prácticos",
+  "✓ Ton petit plan d’action": "✓ Tu pequeño plan de acción",
+  "Quelques repères simples à garder en tête.": "Algunas pautas sencillas que conviene recordar.",
+  "Quand demander un avis médical ?": "¿Cuándo consultar a un profesional de salud?",
+  "Le rôle de Naya": "El papel de Naya",
+  "À retenir": "A tener en cuenta",
+  "Profil": "Perfil",
+  "Chargement de ton cycle...": "Cargando tu ciclo...",
+  "Bonjour 👋": "¡Hola! 👋",
+  "Bienvenue sur Naya": "Te damos la bienvenida a Naya",
+  "Configure ton cycle pour afficher les estimations adaptées à ton rythme.": "Configura tu ciclo para ver estimaciones adaptadas a tu ritmo.",
+  "Configurer mon cycle": "Configurar mi ciclo",
+  "Aujourd'hui": "Hoy",
+  "Jour du cycle": "Día del ciclo",
+  "Cycle en cours": "Ciclo actual",
+  "Période fertile estimée": "Ventana fértil estimada",
+  "Prochaine période estimée": "Próxima menstruación estimada",
+  "Tes prochaines règles sont estimées le": "Tu próxima menstruación está prevista para",
+  "+ Ajouter mes symptômes": "+ Añadir mis síntomas",
+  "Flux": "Flujo",
+  "Pas encore indiqué": "Aún no indicado",
+  "Léger": "Leve",
+  "Moyen": "Moderado",
+  "Abondant": "Abundante",
+  "Humeur": "Estado de ánimo",
+  "Pas encore indiquée": "Aún no indicado",
+  "Calme": "Tranquila",
+  "Heureuse": "Feliz",
+  "Triste": "Triste",
+  "Irritable": "Irritable",
+  "Anxieuse": "Ansiosa",
+  "À savoir": "Información importante",
+  "Chargement du calendrier...": "Cargando el calendario...",
+  "Ton calendrier": "Tu calendario",
+  "Configure ton cycle pour afficher les dates estimées dans ton calendrier.": "Configura tu ciclo para ver las fechas estimadas en tu calendario.",
+  "Mois précédent": "Mes anterior",
+  "Mois suivant": "Mes siguiente",
+  "Règles estimées": "Menstruación estimada",
+  "Fertilité estimée": "Fertilidad estimada",
+  "Ovulation estimée": "Ovulación estimada",
+  "Prochaines règles estimées": "Próxima menstruación estimada",
+  "✏️ Modifier mes dates": "✏️ Modificar mis fechas",
+  "Comment te sens-tu ?": "¿Cómo te sientes?",
+  "Ton suivi est enregistré de façon sécurisée.": "Tu seguimiento se guarda de forma segura.",
+  "Douleurs": "Dolores",
+  "Tête": "Cabeza",
+  "Ventre": "Abdomen",
+  "Bas du dos": "Zona lumbar",
+  "Seins sensibles": "Sensibilidad en los senos",
+  "Note personnelle": "Nota personal",
+  "Écris quelque chose...": "Escribe algo...",
+  "Enregistrer": "Guardar",
+  "Enregistrement...": "Guardando...",
+  "Une erreur est survenue.": "Se ha producido un error.",
+  "Tes données": "Tus datos",
+  "Des tendances simples pour mieux comprendre ton rythme.": "Tendencias sencillas para comprender mejor tu ciclo.",
+  "Cycle moyen": "Duración media del ciclo",
+  "Règles moyennes": "Duración media de la menstruación",
+  "Durée de tes cycles enregistrés": "Duración de tus ciclos registrados",
+  "Pas encore assez de cycles enregistrés.": "Aún no hay suficientes ciclos registrados.",
+  "💡 Ce que montrent tes données": "💡 Lo que muestran tus datos",
+  "Symptômes récurrents": "Síntomas recurrentes",
+  "Aucun symptôme enregistré pour le moment.": "Todavía no se han registrado síntomas.",
+  "Humeurs enregistrées": "Estados de ánimo registrados",
+  "Aucune humeur enregistrée pour le moment.": "Todavía no se han registrado estados de ánimo.",
+  "fois": "veces",
+  "enregistré": "registrado",
+  "enregistrés": "registrados",
+  "Mon espace": "Mi espacio",
+  "Profil introuvable.": "No se encontró el perfil.",
+  "Mode discret": "Modo discreto",
+  "Exporter mes données": "Exportar mis datos",
+  "Supprimer mon compte et mes données": "Eliminar mi cuenta y mis datos",
+  "Se déconnecter": "Cerrar sesión",
+  "Déconnexion...": "Cerrando sesión...",
+  "Suppression...": "Eliminando...",
+  "Notre engagement": "Nuestro compromiso",
+  "Prévenir une grossesse": "Prevenir un embarazo",
+  "Projet de conception": "Proyecto de concepción",
+  "Suivi du cycle": "Seguimiento del ciclo",
+  "Ressources en Côte d’Ivoire": "Recursos en Costa de Marfil",
+  "REPÈRES LOCAUX": "RECURSOS LOCALES",
+  "Voir les ressources ivoiriennes →": "Ver recursos de Costa de Marfil →",
+  "Lire la publication officielle ↗": "Leer la publicación oficial ↗",
+  "Retour aux conseils": "Volver a los consejos",
+  "Joyeux Noël !": "¡Feliz Navidad!",
+  "Bonne année 2027 !": "¡Feliz año nuevo 2027!",
+  "Choisir la langue / Choose language": "Elegir idioma / Choose language"
+};
+
 const reverse = new Map<string, string>();
 for (const [fr, en] of Object.entries(translations)) reverse.set(en, fr);
 
 function localeFromStorage(): Locale {
   if (typeof window === "undefined") return "fr";
   try {
-    return window.localStorage.getItem("naya-locale") === "en" ? "en" : "fr";
+    const saved = window.localStorage.getItem("naya-locale");
+    return saved === "en" || saved === "es" ? saved : "fr";
   } catch {
     return "fr";
   }
@@ -246,13 +446,14 @@ export default function LanguageRuntime() {
         if (!trimmed || !/[A-Za-zÀ-ÿ]/.test(trimmed)) continue;
 
         let next = raw;
-        if (localeRef.current === "en") {
-          const exact = translations[trimmed];
+        const dictionary = localeRef.current === "en" ? translations : localeRef.current === "es" ? spanishTranslations : null;
+        if (dictionary) {
+          const exact = dictionary[trimmed];
           if (exact) {
             next = raw.replace(trimmed, exact);
           } else {
-            for (const [fr, en] of Object.entries(translations)) {
-              if (raw.includes(fr)) next = next.split(fr).join(en);
+            for (const [fr, translated] of Object.entries(dictionary)) {
+              if (raw.includes(fr)) next = next.split(fr).join(translated);
             }
           }
         } else {
@@ -269,7 +470,7 @@ export default function LanguageRuntime() {
       }
 
       document.documentElement.lang = localeRef.current;
-      document.title = localeRef.current === "en" ? (translations[document.title] ?? document.title) : (reverse.get(document.title) ?? document.title);
+      document.title = localeRef.current === "en" ? (translations[document.title] ?? document.title) : localeRef.current === "es" ? (spanishTranslations[document.title] ?? document.title) : (reverse.get(document.title) ?? document.title);
       translating.current = false;
     };
 
@@ -312,6 +513,13 @@ export default function LanguageRuntime() {
           <path d="M30 0V30M0 15H60" stroke="#C8102E" stroke-width="6"/>
         </svg>
         <span class="naya-sr-only">English</span>
+      </button>
+      <button type="button" class="naya-language-option" data-locale="es" aria-label="Español" title="Español">
+        <svg viewBox="0 0 30 20" aria-hidden="true" focusable="false">
+          <rect width="30" height="20" fill="#AA151B"/>
+          <rect y="5" width="30" height="10" fill="#F1BF00"/>
+        </svg>
+        <span class="naya-sr-only">Español</span>
       </button>`;
 
     const renderSwitcher = () => {
@@ -328,7 +536,7 @@ export default function LanguageRuntime() {
       if (!(target instanceof Element)) return;
       const option = target.closest<HTMLButtonElement>("[data-locale]");
       const next = option?.dataset.locale;
-      if (next !== "fr" && next !== "en") return;
+      if (next !== "fr" && next !== "en" && next !== "es") return;
       applyLocale(next);
       renderSwitcher();
     });
