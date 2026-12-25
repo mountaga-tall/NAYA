@@ -71,6 +71,6 @@ Le projet Vercel de production est `naya-2fve`. Les modifications validées sont
 
 ## Langues / Languages
 
-L'interface dispose d'une pastille de langue **FR / EN** disponible sur toutes les pages de l'application. Le choix est conservé dans le navigateur, tandis que les données, l'authentification par session serveur et les API restent communes aux deux langues.
+L'interface propose trois langues — **Français / English / Español** — via un sélecteur de drapeaux disponible sur toutes les pages. Le choix est conservé dans le navigateur, tandis que les données, l'authentification par session serveur et les API restent communes aux trois langues.
 
-The interface includes an **FR / EN** language pill on all application pages. The choice is kept in the browser, while user data, server-side session authentication and APIs are shared across both languages.
+The interface offers three languages — **Français / English / Español** — through a flag selector available on every page. The choice is saved in the browser, while user data, server-side session authentication and APIs are shared across all three languages.
